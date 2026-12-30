@@ -1,5 +1,5 @@
 /* Photos: breed page name -> [author, licence, licence link, photo page]. Pictures go in photos/<name>.webp */
-const BPHOTO={};
+const BPHOTO=Object.fromEntries('border-collie pug samoyed beagle pembroke-welsh-corgi german-shepherd golden-retriever cavalier-king-charles-spaniel labrador-retriever dobermann siberian-husky french-bulldog afghan-hound yorkshire-terrier chihuahua jack-russell-terrier american-bully dachshund australian-shepherd'.split(' ').map(k=>[k,['Unsplash','Unsplash licence','https://unsplash.com/license','']]));
 /* Origin, height, weight and article: from Wikipedia, December 2026 */
 const BFACT=Object.fromEntries(`
 Boerboel|South Africa|55 to 66 cm||Boerboel
