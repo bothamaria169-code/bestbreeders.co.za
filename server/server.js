@@ -118,7 +118,8 @@ const notify = async (subject, text) => {
 /* ---------- pages ---------- */
 const inHead = (html, x) => html.replace('<head>', () => '<head>' + x);
 const appIndex = () => fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
-const PUBLIC_APP = new Set(['shop-data.js', 'breeds.js', 'breed-info.js', 'faq.js', 'articles.js', 'brand.webp', 'favicon.ico', 'icon-192.png', 'icon-180.png']);
+const PHOTO = /^photos\/[a-z0-9-]+\.webp$/;
+const PUBLIC_APP = new Set(['shop-data.js', 'breeds.js', 'breed-info.js', 'breed-photos.js', 'faq.js', 'articles.js', 'brand.webp', 'favicon.ico', 'icon-192.png', 'icon-180.png']);
 const ADMIN_APP = new Set([...PUBLIC_APP, 'admin.js', 'traffic.js']);
 
 const api = async (req, res, p) => {
@@ -175,7 +176,7 @@ const page = (req, res, p) => {
     if (!f) return reply(res, 200, inHead(appIndex(), '<script src="shim.js"></script>'), { ...hidden, 'Content-Type': TYPES.html });
     if (f === 'shim.js') return file(req, res, path.join(here, 'shim.js'), hidden);
     if (f === 'site-template.txt') return reply(res, 200, appIndex(), { ...hidden, 'Content-Type': TYPES.txt });
-    if (ADMIN_APP.has(f)) return file(req, res, path.join(APP, f), hidden);
+    if ((ADMIN_APP.has(f) || PHOTO.test(f)) && fs.existsSync(path.join(APP, f))) return file(req, res, path.join(APP, f), hidden);
     return reply(res, 404);
   }
   if (p.startsWith('/_blob/')) {
@@ -187,7 +188,7 @@ const page = (req, res, p) => {
     // Before the owner's first "Update public site": the starter site with its samples, kept out of Google.
     if (p === '/' || p === '/index.html') return reply(res, 200, inHead(appIndex().replace(/<meta name="claude:search"[^>]*>\n?/, ''), '<script>window.BB_SEND=1</script>'), { ...hidden, 'Content-Type': TYPES.html });
     if (p === '/robots.txt') return reply(res, 200, 'User-agent: *\nDisallow: /\n', { 'Content-Type': TYPES.txt });
-    if (PUBLIC_APP.has(p.slice(1)) && file(req, res, path.join(APP, p.slice(1)))) return;
+    if ((PUBLIC_APP.has(p.slice(1)) || PHOTO.test(p.slice(1))) && file(req, res, path.join(APP, p.slice(1)))) return;
     return reply(res, 404, 'Not found', { 'Content-Type': TYPES.txt });
   }
   const dir = path.join(DATA, 'sites', live), f = p.endsWith('/') ? p + 'index.html' : p;
