@@ -1,6 +1,68 @@
 /* Starter articles. The owner can edit, remove and add more under Admin, News and articles.
    In the text: a blank line starts a new paragraph, "## " starts a heading, "- " starts a list line. */
 const ARTICLES=[
+{id:'firstdog',title:'Your first dog: a plan from today to day thirty',topic:'Puppies',breeds:'',date:'2026-12-30',pic:'dog:cavalier',intro:'New owners who prepare for two weeks save themselves two hard months. Here is the order to do it in.',body:`## Two weeks before
+- Use the breed finder, then meet adult dogs of the breeds you like
+- Check fences, gates, the pool and the garden plants
+- Choose a vet and save the after-hours number
+- Buy the cage, bed, bowls, collar, tag, lead and chews
+
+## Days 1 to 7
+Keep life quiet. Same food as the breeder, same meal times, and out to the toilet spot after every sleep, meal and game. See your vet, and take the vaccination card.
+
+## Days 8 to 14
+Begin short lessons: its name, come and sit. Practise being alone for a few minutes at a time. Let your puppy see the world from your arms until your vet says walks are safe.
+
+## Days 15 to 30
+Start brushing, touching paws and looking in ears, with a treat each time. Change the food slowly if you plan to. Put the next vaccination, worm, tick and flea dates in your calendar.
+
+## Ask for help early
+Biting, crying at night and accidents are normal. Vomiting, diarrhoea, not eating or a tired, floppy puppy are not. Phone your vet the same day.`},
+{id:'lines',title:'Bloodlines explained: two dogs, one breed, different lives',topic:'Breeds',breeds:'German Shepherd, Belgian Malinois, Labrador Retriever, Rottweiler, Border Collie, Golden Retriever',date:'2026-12-29',pic:'dog:gsd',intro:'The breed tells you the outline. The line tells you what the dog will be like on a rainy Monday.',body:`Within many breeds, people have bred towards different goals for decades. The dogs share a name and a registry, and can still differ in size, coat and energy.
+
+## Working lines
+Bred for drive, stamina and nerve. They need daily training and suit sport, service work and farms.
+
+## Show lines
+Bred to match the written standard. Many are calmer and heavier, but they are still true to their breed and need exercise.
+
+## Regional lines
+German Shepherds have West German, Czech, East German and American lines. Labradors have a stocky English type and a lean American one.
+
+## How to check a line
+- Ask for the pedigree and look at three generations
+- Look for working titles, show titles and health results, not only names
+- Meet the parents, and if possible an adult from an earlier litter
+- Be careful with words such as “teacup”, “imperial” or “rare”. They are used to sell, and are not lines`},
+{id:'protect',title:'Do you need a protection dog, or just a dog that barks?',topic:'Training',breeds:'Boerboel, Rottweiler, German Shepherd, Dobermann, Cane Corso, Belgian Malinois',date:'2026-12-28',pic:'dog:rottie',intro:'Most homes need a confident dog that warns early. Very few need one that is trained to bite.',body:`## Three different jobs
+- A watchdog sees something and barks. Many small dogs are excellent at it.
+- A guard dog has the size and presence to make someone think twice.
+- A protection dog is trained to act, and to stop, on command. It needs a skilled handler for life.
+
+## Choose the dog
+Look for steady parents that accept a guest their owner welcomes. Fear is not courage. Ask for hip and elbow results, and for heart tests in Dobermanns.
+
+## Raise the dog
+Introduce people, children, traffic and visitors early. Train every day. Let it live with the family, because a dog protects what it belongs to.
+
+## Secure the property
+Good fences, a lockable gate, a warning sign and a separate area for when friends or workers visit protect everybody, including your dog.`},
+{id:'registered',title:'What registered really means, and how to check it',topic:'Puppies',breeds:'',date:'2026-12-27',pic:'dog:golden',intro:'Papers prove who the parents are. They do not prove that the puppy is healthy or well raised, so check both.',body:`A registered puppy has been recorded by a registry, such as the Kennel Union of Southern Africa (KUSA) or a recognised breed society. Its parents and ancestors are on record.
+
+## Ask for these
+- The name of the registry and the litter or puppy number
+- The registration certificate, or a written date for when it will come
+- The microchip number, matched to the puppy in front of you
+- A pedigree, if you plan to show or breed
+
+## Check them yourself
+Contact the registry with the number. A real breeder will not mind.
+
+## What papers cannot tell you
+Ask separately for health tests, vaccination records and a visit. See the mother, and see how the puppies live.
+
+## Breeding rights
+Some puppies are sold as pets only. That is fair, if you were told before you paid and it is in writing.`},
 {id:'fireworks',title:'Help your dog through New Year’s fireworks',topic:'Health',breeds:'',date:'2026-12-30',pic:'dog:beagle',intro:'Fireworks send many dogs running. A little preparation in the afternoon makes the night safer.',body:`## Before dark
 - Walk your dog in daylight and feed an early supper.
 - Bring your dog inside, even one that always sleeps out. Frightened dogs go through fences and windows.
@@ -197,30 +259,6 @@ Small breeds are often done at around six months. Large breeds may benefit from 
 Expect about ten to fourteen quiet days with a cone or body suit. Sterilised dogs need less food, so weigh your dog monthly and adjust.
 
 Breeding is a serious commitment: health tests, a good match, money for an emergency caesarean, and homes for every puppy.`},
-{id:'cats',title:'Cats: the basics done well',topic:'Other pets',breeds:'',date:'2026-11-10',pic:'art:bowl:#c9281f',intro:'Cats hide illness and hate change. Get their space right and most of the rest follows.',body:`- Feed cat food, never dog food. Cats need nutrients that dog food lacks.
-- Provide one litter tray per cat plus one extra, away from the food.
-- Give high places to rest and something to scratch.
-- Vaccinate, including rabies, and sterilise from about four to six months, as your vet advises.
-
-## With a dog in the home
-Keep them apart at first and swap bedding so they learn each other’s smell. Meet with the dog on a lead and a way out for the cat. Never use a dog tick or flea product on a cat. Some kill.
-
-A cat that has not eaten for a day, or a male cat straining to urinate, needs a vet now.`},
-{id:'rabbits',title:'Rabbits and guinea pigs: more than a hutch',topic:'Other pets',breeds:'',date:'2026-11-06',pic:'art:house:#2f7f86',intro:'Both need company, room to run and a great deal of hay.',body:`## Food
-Grass or grass hay should be most of the diet, always available. Add a small amount of pellets and washed leafy greens. Guinea pigs also need vitamin C every day, from fresh peppers or a guinea pig pellet.
-
-## Home
-Give a shaded, dry shelter with space to run and stand up straight. Keep each species with its own kind, and get males sterilised. Protect them from dogs, even friendly ones, and from heat.
-
-A rabbit or guinea pig that stops eating or passing droppings is an emergency the same day.`},
-{id:'birds',title:'Birds, fish and hamsters: a quick start',topic:'Other pets',breeds:'',date:'2026-11-02',pic:'art:crate:#2f7f86',intro:'Small pets are often bought in a hurry. Set the home up first, then bring them back.',body:`## Birds
-Choose a cage wide enough to fly across, not just tall. Feed pellets and fresh vegetables with some seed. Keep birds out of the kitchen, because fumes from overheated non-stick pans can kill them. Most need company every day.
-
-## Fish
-Run a filtered tank for several weeks before adding fish, and test the water. Treat tap water for chlorine. Change part of the water each week, never all of it. Goldfish need a large tank, not a bowl.
-
-## Hamsters
-Keep Syrian hamsters alone, because they fight. Give a large floor area, deep bedding to burrow in and a solid wheel. They sleep by day, so let them.`},
 {id:'abroad',title:'Moving a dog to another country: a calm plan',topic:'Travel',breeds:'',date:'2026-12-30',pic:'art:carrier:#c9281f',intro:'The flight is one day. The paperwork can take half a year, so begin with the rules and work backwards.',body:`## Start with the arrival country
 Its government decides the vaccinations, tests, permits, minimum age and quarantine. Read its own page, not only a blog. Check whether your breed is allowed, and whether the airline will carry it.
 

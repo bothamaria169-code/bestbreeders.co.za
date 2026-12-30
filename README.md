@@ -2,7 +2,7 @@
 
 Website for bestbreeders.co.za: puppies, cages, kennels, food and medication, a breeder marketplace, and dog advice.
 
-- `app/` the website and the admin tools
+- `app/` the website and the admin tools. Questions are in `app/faq.js`, breed details and crossbreeds in `app/breed-info.js`
 - `server/` a small Node server with no packages: public site, admin sign-in, records, photos, client requests
 - `deploy/` putting it on your own server, see [deploy/README.md](deploy/README.md)
 - `tests/` server checks

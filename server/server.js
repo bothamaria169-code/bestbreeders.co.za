@@ -118,7 +118,7 @@ const notify = async (subject, text) => {
 /* ---------- pages ---------- */
 const inHead = (html, x) => html.replace('<head>', () => '<head>' + x);
 const appIndex = () => fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
-const PUBLIC_APP = new Set(['shop-data.js', 'breeds.js', 'articles.js']);
+const PUBLIC_APP = new Set(['shop-data.js', 'breeds.js', 'breed-info.js', 'faq.js', 'articles.js']);
 const ADMIN_APP = new Set([...PUBLIC_APP, 'admin.js', 'traffic.js']);
 
 const api = async (req, res, p) => {

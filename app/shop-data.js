@@ -6,12 +6,13 @@
    photo:'honey.jpg' to any puppy or product. It replaces the drawing.
    ============================================================ */
 const SHOP={name:'Best Breeders S.A',
-  headline:'Every breed of puppy, and all it needs',
-  intro:'The home for dog lovers worldwide: puppies, supplies, pet travel and advice for every stage.',
+  headline:'Registered puppies, and all they need',
+  intro:'The home for dog lovers worldwide: registered puppies, supplies, dog travel and advice for every stage.',
   announcement:'', // a line across the top of every page, such as a sale or holiday hours
   phone:'',email:'',address:'',hours:'',
   whatsapp:'', // full number with country code, digits only, such as 27821234567
   deliveryFee:0,freeOver:0, // 0 means "delivery is quoted when we confirm"
+  minPrice:3000, // no puppy is listed below this, in rand
   commission:15, // the percentage you keep when you sell another breeder's puppy. 0 means "agreed percentage"
   hideBreeders:0, // 1 hides breeder names from clients
   logo:'',url:'',ga:'',gsc:'',facebook:'',instagram:'',tiktok:'',youtube:'', // web address, visitor counting and social pages
@@ -22,9 +23,10 @@ const BREEDERS=[
  {id:'ridge',country:'ZA',name:'Ridgeway Shepherds',breeds:'German Shepherd, Border Collie',about:'Working and companion lines, raised around livestock.'},
  {id:'stone',country:'ZA',name:'Stonehill Dogs',breeds:'Boerboel, Rhodesian Ridgeback, Rottweiler, Siberian Husky',about:'Large breeds with room to run. Visits by appointment.'},
  {id:'little',country:'GB',name:'Little Lane Dogs',breeds:'French Bulldog, Dachshund, Yorkshire Terrier, Miniature Poodle',about:'Small breeds raised indoors with the family.'},
- {id:'willow',country:'ZA',name:'Willow Bank',breeds:'Beagle, Cavalier King Charles Spaniel, Jack Russell Terrier',about:'Companion breeds raised with children and other pets.'}];
+ {id:'willow',country:'ZA',name:'Willow Bank',breeds:'Beagle, Cavalier King Charles Spaniel, Jack Russell Terrier',about:'Companion breeds raised with children and other dogs.'}];
 
-/* born: year-month-day. Age and "Ready" date (8 weeks) are worked out for you.
+/* A crossbreed is written with both parents: breed:'Pug × Beagle'. It is shown on the Crossbreeds page only.
+   born: year-month-day. Age and "Ready" date (8 weeks) are worked out for you.
    reserved:1 marks a puppy as reserved. size is the adult size: Small, Medium or Large.
    look picks the drawing: golden choc gsd collie frenchie beagle dachs poodle husky rottie cavalier jack boerboel ridge yorkie */
 const PUPPIES=[
@@ -42,7 +44,9 @@ const PUPPIES=[
  {id:'teddy',name:'Teddy',breed:'Miniature Poodle',sex:'Male',size:'Small',born:'2026-11-11',price:12000,by:'little',look:'poodle',health:'Dewormed',about:'Apricot curls and low shedding. Will need regular grooming.'},
  {id:'copper',name:'Copper',breed:'Beagle',sex:'Male',size:'Medium',born:'2026-11-20',price:6000,by:'willow',look:'beagle',health:'Dewormed',about:'Follows his nose everywhere. Good with other dogs.'},
  {id:'ruby',name:'Ruby',breed:'Cavalier King Charles Spaniel',sex:'Female',size:'Small',born:'2026-11-04',price:14000,by:'willow',look:'cavalier',health:'Dewormed, first vaccination',about:'Gentle and sociable. Ask to see the parents’ heart test results.'},
- {id:'scout',name:'Scout',breed:'Jack Russell Terrier',sex:'Male',size:'Small',born:'2026-10-22',price:3500,by:'willow',look:'jack',health:'Dewormed, first vaccination, microchipped',about:'Small dog, full tank. Happiest with a ball and a big garden.'}];
+ {id:'scout',name:'Scout',breed:'Jack Russell Terrier',sex:'Male',size:'Small',born:'2026-10-22',price:3500,by:'willow',look:'jack',health:'Dewormed, first vaccination, microchipped',about:'Small dog, full tank. Happiest with a ball and a big garden.'},
+ {id:'mocha',name:'Mocha',breed:'English Cocker Spaniel × Miniature Poodle',sex:'Female',size:'Small',born:'2026-10-29',price:8000,by:'little',look:'poodle',health:'Dewormed, first vaccination',about:'A Cockapoo with a wavy coat. Bright, playful and always in the room with you.'},
+ {id:'biscuit',name:'Biscuit',breed:'Pug × Beagle',sex:'Male',size:'Small',born:'2026-11-01',price:4500,by:'willow',look:'beagle',health:'Dewormed, first vaccination',about:'A Puggle with a longer nose than a Pug. Cheerful, greedy and led by his nose.'}];
 
 const CATS={
  cages:{t:'Dog cages',p:'Welded steel cages, folding cages, carriers and playpens. We also weld to your own size.',bg:'#a9d3ea'},
