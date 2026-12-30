@@ -1,0 +1,8 @@
+# Added when the furniture shop's Cloudflare Tunnel on the same server is used.
+services:
+  bestbreeders:
+    networks: [default, shared]
+networks:
+  shared:
+    external: true
+    name: homeandhouse_default

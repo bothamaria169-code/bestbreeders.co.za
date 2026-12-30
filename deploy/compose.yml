@@ -1,0 +1,26 @@
+# Started by deploy/deploy.sh. No ports are opened on the server: visitors
+# arrive through a Cloudflare Tunnel, so other sites on it are unaffected.
+# The service must not be called "web": the furniture shop's tunnel looks for that name.
+name: bestbreeders
+services:
+  bestbreeders:
+    image: bestbreeders-web:${TAG:?run deploy.sh}
+    build: ..
+    environment:
+      SITE_URL: ${SITE_URL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SMTP2GO_API_KEY: ${SMTP2GO_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      NOTIFY_EMAIL: ${NOTIFY_EMAIL:-}
+    volumes:
+      - data:/data
+    restart: unless-stopped
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    profiles: [tunnel]
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    restart: unless-stopped
+volumes:
+  data:
