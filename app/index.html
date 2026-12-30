@@ -5,7 +5,7 @@
 <title>Best Breeders S.A</title>
 <meta name="claude:search" content="Best Breeders S.A, a worldwide dog breeder marketplace and shop. Visitors check dog import and export rules by country, browse puppies, use a breed finder, compare the bloodlines, coats and colours of registered dog breeds, read hundreds of dog questions and answers, create an account with a personal dashboard, check whether a food is safe for dogs, read dog advice and news, shop for welded cages, kennels, food and medication, design a custom welded cage, and build an order to send. Owners get private admin tools for orders, stock, puppies and shop details. Styled in dark green and gold. Also: FAQ, dog store, breeder directory, shop back office.">
 <meta name="description" content="Best Breeders S.A: registered purebred puppies, welded dog cages, kennels, dog food, medication and treatments.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2b14'/%3E%3Cg fill='%23e8bd4f'%3E%3Cpath d='M16 15c5 0 9 5 8 8-1 4-5 2-8 2s-7 2-8-2c-1-3 3-8 8-8z'/%3E%3Ccircle cx='7.500' cy='14' r='2.600'/%3E%3Ccircle cx='13' cy='9.500' r='2.600'/%3E%3Ccircle cx='19' cy='9.500' r='2.600'/%3E%3Ccircle cx='24.500' cy='14' r='2.600'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;800&display=swap">
 <style>
@@ -37,12 +37,12 @@ textarea{min-height:96px}label{display:grid;gap:4px;font-weight:600;font-size:15
 /* header */
 header{position:sticky;top:0;z-index:5;background:#0c2b14;color:#fff;border-bottom:2px solid #c9982f;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding:8px max(16px,calc((100% - 1480px)/2),4vw)}
 .logo{font-size:23px;font-weight:800;text-decoration:none;display:flex;gap:8px;align-items:center;min-height:44px}
-.logo svg{width:32px;height:32px}
+#logosvg{width:46px;height:46px;flex:none}
 nav{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;padding:10px 11px;min-height:44px;text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
 nav a:hover{color:var(--gold)}nav a[aria-current]{border-color:var(--gold);color:var(--gold)}
 #cartb b{background:#0c2b14;color:#fff;border-radius:20px;padding:0 8px;min-width:26px}
-@media(max-width:480px){header{column-gap:8px}header{column-gap:4px}#cartb,#accb{padding-inline:8px;font-size:15px;gap:5px}#accb{box-shadow:none}.logo svg{width:24px}.logo{font-size:16px;gap:5px;flex:1 1 0;line-height:1.1}}
+@media(max-width:480px){header{column-gap:8px}header{column-gap:4px}#cartb,#accb{padding-inline:8px;font-size:15px;gap:5px}#accb{box-shadow:none}#logosvg{width:38px;height:38px}.logo{font-size:16px;gap:5px;flex:1 1 0;line-height:1.1}}
 nav{order:3;flex-basis:100%;margin-inline:-11px}#accb{margin-left:auto}
 #ann{background:#122417;color:#fff;text-align:center;padding:9px 16px;font-weight:600}
 #logoimg{height:40px;max-width:120px;object-fit:contain}
@@ -122,7 +122,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#fff3d3,#3
 <body>
 <div id="ann" hidden></div>
 <header>
-<a class="logo" href="#home"><img id="logoimg" alt="" hidden><svg id="logosvg" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12 3 4l7 4 6-6 6 6 7-4-2 8z" fill="#e8bd4f"/><path d="M16 19c5 0 9 5 8 8-1 4-5 2-8 2s-7 2-8-2c-1-3 3-8 8-8z" fill="#e8bd4f"/><g fill="#fff"><circle cx="8" cy="18" r="2.4"/><circle cx="13" cy="15.500" r="2.400"/><circle cx="19" cy="15.500" r="2.400"/><circle cx="24" cy="18" r="2.400"/></g></svg><span class="nm">Best Breeders S.A</span></a>
+<a class="logo" href="#home"><img id="logoimg" alt="" hidden><img id="logosvg" src="icon-192.png" width="46" height="46" alt=""><span class="nm">Best Breeders S.A</span></a>
 <nav aria-label="Main"><a href="#puppies">Puppies</a><a href="#breeds">Breeds</a><a href="#cages">Cages</a><a href="#kennels">Kennels</a><a href="#food">Food</a><a href="#medication">Medication</a><a href="#breeders">Breeders</a><a href="#travel">Worldwide</a><a href="#advice">Advice</a><a href="#faq">FAQ</a><a href="#news">News</a><a href="#contact">Contact</a><a href="#admin" id="adnav" hidden>Admin</a></nav>
 <a class="btn alt" id="accb" href="#account">My account</a>
 <button id="cartb" type="button">Basket <b id="cnt" aria-live="polite">0</b></button>

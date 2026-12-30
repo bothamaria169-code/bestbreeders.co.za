@@ -17,7 +17,7 @@ const SECURE = SITE.startsWith('https:');
 const HOST = SITE ? new URL(SITE).host : '';
 const ID = /^[\w-]{1,80}$/;
 const COLLECTIONS = new Set(['shop', 'puppies', 'products', 'breeders', 'articles', 'accounts', 'orders', 'inbox']);
-const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', txt: 'text/plain; charset=utf-8', xml: 'application/xml; charset=utf-8', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp' };
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', txt: 'text/plain; charset=utf-8', xml: 'application/xml; charset=utf-8', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', ico: 'image/x-icon' };
 
 for (const d of ['', 'blobs', 'sites', 'backups']) fs.mkdirSync(path.join(DATA, d), { recursive: true });
 const writeSafe = (file, data) => { const t = `${file}.${crypto.randomBytes(4).toString('hex')}.tmp`; fs.writeFileSync(t, data, { mode: 0o600 }); fs.renameSync(t, file); };
@@ -91,7 +91,7 @@ const unzip = b => {
   while (i + 30 <= b.length && b.readUInt32LE(i) === 0x04034b50) {
     const n = b.readUInt16LE(i + 26), x = b.readUInt16LE(i + 28), size = b.readUInt32LE(i + 18), at = i + 30 + n + x;
     const name = b.toString('utf8', i + 30, i + 30 + n);
-    if (b.readUInt16LE(i + 8) !== 0 || at + size > b.length || !/^(?:[\w-]+\/)?[\w-][\w.-]*\.(html|js|css|txt|xml|png|jpg|webp)$/.test(name)) throw Object.assign(new Error('bad file in site: ' + name), { code: 400 });
+    if (b.readUInt16LE(i + 8) !== 0 || at + size > b.length || !/^(?:[\w-]+\/)?[\w-][\w.-]*\.(html|js|css|txt|xml|png|jpg|webp|ico)$/.test(name)) throw Object.assign(new Error('bad file in site: ' + name), { code: 400 });
     out.push([name, b.subarray(at, at + size)]); i = at + size;
   }
   if (!out.some(([n]) => n === 'index.html')) throw Object.assign(new Error('no index.html'), { code: 400 });
@@ -118,7 +118,7 @@ const notify = async (subject, text) => {
 /* ---------- pages ---------- */
 const inHead = (html, x) => html.replace('<head>', () => '<head>' + x);
 const appIndex = () => fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
-const PUBLIC_APP = new Set(['shop-data.js', 'breeds.js', 'breed-info.js', 'faq.js', 'articles.js', 'brand.webp']);
+const PUBLIC_APP = new Set(['shop-data.js', 'breeds.js', 'breed-info.js', 'faq.js', 'articles.js', 'brand.webp', 'favicon.ico', 'icon-192.png', 'icon-180.png']);
 const ADMIN_APP = new Set([...PUBLIC_APP, 'admin.js', 'traffic.js']);
 
 const api = async (req, res, p) => {
