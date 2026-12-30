@@ -49,10 +49,10 @@ const PUPPIES=[
  {id:'biscuit',name:'Biscuit',breed:'Pug × Beagle',sex:'Male',size:'Small',born:'2026-11-01',price:4500,by:'willow',look:'beagle',health:'Dewormed, first vaccination',about:'A Puggle with a longer nose than a Pug. Cheerful, greedy and led by his nose.'}];
 
 const CATS={
- cages:{t:'Dog cages',p:'Welded steel cages, folding cages, carriers and playpens. We also weld to your own size.',bg:'#a9d3ea'},
- kennels:{t:'Kennels',p:'Outdoor shelter for every size of dog, plus runs, beds and bowls.',bg:'#f2a48a'},
- food:{t:'Dog food',p:'Puppy, adult and senior food, in sizes for one dog or a full kennel.',bg:'#ffd566'},
- medication:{t:'Medication and treatments',p:'Treatments for ticks, fleas and worms, first aid and daily care. Weigh your dog first, and read the label.',bg:'#c9dfae',
+ cages:{t:'Dog cages',p:'Welded steel cages, folding cages, carriers and playpens. We also weld to your own size.',bg:'#c5dcc0'},
+ kennels:{t:'Kennels',p:'Outdoor shelter for every size of dog, plus runs, beds and bowls.',bg:'#e6d2a2'},
+ food:{t:'Dog food',p:'Puppy, adult and senior food, in sizes for one dog or a full kennel.',bg:'#efd685'},
+ medication:{t:'Medication and treatments',p:'Treatments for ticks, fleas and worms, first aid and daily care. Weigh your dog first, and read the label.',bg:'#b2cfa8',
   note:'Items marked “Vet prescription” are supplied only against a valid prescription. Ask your vet before treating puppies, pregnant or nursing dogs, or a dog already on medicine. Never use a dog flea product on a cat.'}};
 
 /* sizes: [label, price]. kind: the filter button it appears under. facts: shown on the product's own card.
