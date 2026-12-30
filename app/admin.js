@@ -23,7 +23,7 @@ if(SRV)db.collection('inbox').onSnapshot(s=>{inbox=s.docs.map(d=>({...d.data(),i
 db.collection('accounts').onSnapshot(s=>{accts=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));fill()},()=>{});
 
 /* ---------- money ---------- */
-const TYPES=['Order','Puppy sale','Puppy visit','Cage quote','Dog move','Breeder application','News sign-up','Message'],STAT=['New','Confirmed','Ready','Completed','Cancelled'],isSale=o=>o.type==='Puppy sale';
+const TYPES=['Order','Puppy sale','Puppy visit','Cage quote','Dog training','Dog move','Breeder application','News sign-up','Message'],STAT=['New','Confirmed','Ready','Completed','Cancelled'],isSale=o=>o.type==='Puppy sale';
 const itemsTotal=o=>r2((o.items||[]).reduce((a,x)=>a+x.price*x.n,0)),total=o=>isSale(o)?r2(o.price):r2(itemsTotal(o)+(+o.fee||0));
 const cut=o=>isSale(o)&&o.breederId?r2(o.price*(+o.rate||0)/100):0,due=o=>isSale(o)&&o.breederId?r2(o.price-cut(o)):0;
 const O=()=>orders||[],on=o=>o.status!=='Cancelled',owed=()=>O().filter(o=>on(o)&&due(o)>0&&o.paid&&!o.payout),wait=()=>O().filter(o=>on(o)&&due(o)>0&&!o.paid);
@@ -92,10 +92,10 @@ const F={
  orders:v=>[['type','Kind of record','select',0,TYPES,'',1],['status','Status','select',0,STAT],['name','Client name','text',1],['contact','Client phone or email','text',1],
   ...(v.type==='Order'?[['items','Items','items'],['how','Delivery or collection','select',0,['Delivery','Collection']],['fee','Delivery charge','num'],['address','Delivery address','area']]:[]),
   ...(v.type==='Order'&&needRx(v)?[['rxok','I have seen the vet’s prescription','check']]:[]),
-  ...(['Cage quote','Dog move'].includes(v.type)?[['fee','Quoted price','num']]:[]),
+  ...(['Cage quote','Dog training','Dog move'].includes(v.type)?[['fee','Quoted price','num']]:[]),
   ...(v.type==='Puppy sale'||v.type==='Puppy visit'?[['pupId','Puppy','select',v.type==='Puppy sale',[['','Choose a puppy'],...S.LISTS.puppies.map(p=>[p.id,`${p.name}, ${p.breed}, ${brn(p.by)}`]),...(v.pupId&&!S.LISTS.puppies.some(p=>p.id===v.pupId)?[[v.pupId,v.pupName||'Removed puppy']]:[])],'',1]]:[]),
   ...(v.type==='Puppy sale'?[['price','Sale price','num',1,0,'',1],...(v.breederId?[['rate','Percentage we keep','num',1,0,'',1],['split','','split']]:[])]:[]),
-  ...(['Order','Puppy sale','Cage quote','Dog move'].includes(v.type)?[['paid','The client has paid us in full','check']]:[]),['source','Found us through','text',0,0,'Filled in from the client’s message, or ask them'],['note','Notes','area']],
+  ...(['Order','Puppy sale','Cage quote','Dog training','Dog move'].includes(v.type)?[['paid','The client has paid us in full','check']]:[]),['source','Found us through','text',0,0,'Filled in from the client’s message, or ask them'],['note','Notes','area']],
  payout:v=>[['split','','split'],['date','Date you paid','date',1],['pref','Payment reference','text',0,0,'From your banking app']]};
 const LN={golden:'Golden',choc:'Chocolate',gsd:'German Shepherd',collie:'Black and white',frenchie:'Fawn, upright ears',beagle:'Tricolour',dachs:'Black and tan, long ears',poodle:'Curly apricot',husky:'Grey and white',rottie:'Black and tan',cavalier:'Red and white',jack:'White with tan',boerboel:'Fawn, dark mask',ridge:'Red wheaten',yorkie:'Blue and tan'},AN={crate:'Wire cage',carrier:'Travel carrier',pen:'Playpen',house:'Kennel',dome:'Dome kennel',run:'Kennel run',bag:'Food bag',tin:'Tins',tub:'Tub',box:'Box',bottle:'Bottle',kit:'First aid case',soft:'Fabric crate',whelp:'Whelping box',mat:'Mat',bed:'Raised bed',bowl:'Bowl',twin:'Double kennel',collar:'Collar'};
 const TITLE={puppies:'puppy',products:'product',breeders:'breeder',articles:'article',orders:'record',payout:'payout'};
@@ -180,6 +180,7 @@ const parse=t=>{t=t.replace(/\r/g,'').replace(/[\u00a0\u202f]/g,' ');const g=k=>
  if(/New order for/i.test(t)){o.type='Order';o.how=/Collection from the shop/.test(t)?'Collection':'Delivery';o.address=(t.match(/Deliver to: ([\s\S]*?)(?=\n\s*(?:Notes:|Order ref:|Found us through:)|$)/)||[])[1]?.trim()||'';o.note=g('Notes');o.fee=o.how==='Delivery'&&g('Delivery')?+g('Delivery').replace(/[^\d.]/g,'')||0:'';
   for(const m of t.matchAll(/^\s*(\d+) × (.+)$/gm)){const l=m[2].replace(/ \(vet prescription needed\)\s*$/,'').trim(),i=l.lastIndexOf(': '),n=i>0?l.slice(0,i):l;let hit=null;for(const p of[...S.LISTS.products,...S.off])for(const z of p.sizes)if(`${p.name}, ${z[0]}`===n)hit={pid:p.id,name:p.name,size:z[0],price:z[1],n:+m[1]};o.items.push(hit||{pid:'',name:n,size:'',price:0,n:+m[1]})}}
  else if(/Please quote for a welded cage/i.test(t)){o.type='Cage quote';o.note=t.trim()}
+ else if(/Please quote for training my dog/i.test(t)){o.type='Dog training';o.note=t.trim()}
  else if(/Please quote for moving a (?:pet|dog) abroad/i.test(t)){o.type='Dog move';o.note=t.trim()}
  else if(/Please add me to your news list/i.test(t)){o.type='News sign-up';o.note=t.trim()}
  else if(/Breeder application for/i.test(t)){o.type='Breeder application';o.note=t.trim()}

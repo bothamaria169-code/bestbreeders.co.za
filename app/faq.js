@@ -194,7 +194,11 @@ A round belly right after a meal is normal. A belly that stays swollen often mea
 Meet on neutral ground with both on loose leads. At home, feed them apart, give the older dog a place the puppy cannot reach, and let it walk away. A growl is a fair warning, so do not punish it.
 ? Can I leave my puppy alone at home?
 Only for short times at first. Start with minutes and build up. For the first months, plan for someone to be there every two to three hours during the day.
-# Training | training | Kind, simple methods that work at any age. | cages | Shop training cages
+# Training | training | Kind, simple methods that work at any age. | training | Ask about training
+? Do you train dogs?
+Yes. {shop} trains dogs for obedience and for work such as guarding and protection. Tell us about your dog on the Training page and we will quote.
+? What does training cost?
+It depends on your dog, the goal and the number of sessions. We look at the dog first and give you the price before you agree.
 ? What is the best way to train a dog?
 Reward what you want, straight away, and make the wrong choice impossible or boring. Food, play and praise teach faster than punishment, and they do not cause fear.
 ? Which commands should I teach first?
@@ -540,7 +544,9 @@ Remove waste daily and wash weekly with a dog-safe disinfectant. Rinse and dry b
 A thick, supportive bed for large and older dogs, a raised bed for hot weather and outdoors, and a tough, washable one for chewers. It should be long enough for your dog to stretch out.
 ? My dog keeps escaping. What will hold it?
 A welded cage with double latches is much stronger than a folding one. If your dog hurts itself trying to get out, the cause may be panic, so get help from a behaviourist too.
-# Working and protection dogs | working | Choosing, training and living with a dog that has a job. | breeds | See breeds by purpose
+# Working and protection dogs | working | Choosing, training and living with a dog that has a job. | training | Ask about training
+? Can you train my dog for protection work?
+If the dog suits it. We check age, health and temperament first, and obedience comes before any protection work. Not every dog should do this, and we will tell you.
 ? Which breeds are best for protection?
 German Shepherds, Rottweilers, Boerboels, Dobermanns, Belgian Malinois, Giant Schnauzers and Cane Corsos are the best known. The line, the training and the owner matter more than the name.
 ? What is the difference between a watchdog, a guard dog and a protection dog?
@@ -774,3 +780,9 @@ Tell us at once so we can take it off the site. Clients should never travel to s
 ? What do I send home with a puppy?
 The vaccination card, deworming dates, microchip number, a few days of its food, a feeding guide, and a blanket that smells of its mother.
 `);
+
+/* Dog training: [name, who it is for, what we work on] */
+const TRAIN=[['Puppy start','For puppies settling into a new home.',['Name, eye contact and coming when called','Toilet habits, crate and alone time','Calm handling for the vet and groomer','Gentle mouth and polite greetings']],
+['Obedience','For dogs of any age and breed.',['Sit, down, stay and wait at the gate','Walking on a loose lead','A reliable recall around distractions','Manners with visitors, children and other dogs']],
+['Guarding and protection','For stable adult dogs of suitable breeds, with an owner who takes part.',['Solid obedience first','Alerting, and stopping on command','Controlled protection work','Handling lessons for you and your family']],
+['Other work','For dogs with a job to do.',['Scent and search work','Farm and livestock manners','Fitness and focus for working dogs','Tell us the job, and we say if your dog suits it']]];
