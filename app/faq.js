@@ -196,9 +196,11 @@ Meet on neutral ground with both on loose leads. At home, feed them apart, give 
 Only for short times at first. Start with minutes and build up. For the first months, plan for someone to be there every two to three hours during the day.
 # Training | training | Kind, simple methods that work at any age. | training | Ask about training
 ? Do you train dogs?
-Yes. {shop} trains dogs for obedience and for work such as guarding and protection. Tell us about your dog on the Training page and we will quote.
+Yes. {shop} trains dogs for obedience and for work such as guarding and protection. Choose a package on the Training page and tell us about your dog.
 ? What does training cost?
-It depends on your dog, the goal and the number of sessions. We look at the dog first and give you the price before you agree.
+Each full course has one price, paid once. The packages and prices are on the Training page. We look at your dog before you pay, to make sure the course suits it.
+? Can my dog stay with you while it is trained?
+Yes, on the packages that say so. The price covers the training and the stay. You then get handover lessons, because your dog must learn to listen to you too.
 ? What is the best way to train a dog?
 Reward what you want, straight away, and make the wrong choice impossible or boring. Food, play and praise teach faster than punishment, and they do not cause fear.
 ? Which commands should I teach first?
@@ -780,9 +782,3 @@ Tell us at once so we can take it off the site. Clients should never travel to s
 ? What do I send home with a puppy?
 The vaccination card, deworming dates, microchip number, a few days of its food, a feeding guide, and a blanket that smells of its mother.
 `);
-
-/* Dog training: [name, who it is for, what we work on] */
-const TRAIN=[['Puppy start','For puppies settling into a new home.',['Name, eye contact and coming when called','Toilet habits, crate and alone time','Calm handling for the vet and groomer','Gentle mouth and polite greetings']],
-['Obedience','For dogs of any age and breed.',['Sit, down, stay and wait at the gate','Walking on a loose lead','A reliable recall around distractions','Manners with visitors, children and other dogs']],
-['Guarding and protection','For stable adult dogs of suitable breeds, with an owner who takes part.',['Solid obedience first','Alerting, and stopping on command','Controlled protection work','Handling lessons for you and your family']],
-['Other work','For dogs with a job to do.',['Scent and search work','Farm and livestock manners','Fitness and focus for working dogs','Tell us the job, and we say if your dog suits it']]];

@@ -12,6 +12,12 @@ const SHOP={name:'Best Breeders S.A',
   phone:'',email:'',address:'',hours:'',
   whatsapp:'', // full number with country code, digits only, such as 27821234567
   deliveryFee:0,freeOver:0, // 0 means "delivery is quoted when we confirm"
+  // training packages, one per line: name | price | length | who it is for | what is included, split by ;
+  training:`Puppy Start | 1500 | 6 weekly lessons, you attend | For puppies, once your vet says it is safe to mix | Name, eye contact and coming when called; Toilet habits, crate and alone time; Calm handling for the vet and groomer; Gentle mouth and polite greetings
+One-to-One Obedience | 3800 | 8 private lessons, you attend | For dogs of any age and breed | Sit, down, stay and wait at the gate; Walking on a loose lead; Coming back around distractions; Manners with visitors, children and other dogs
+Full Obedience | 6500 | 4 weeks, your dog stays with us | For owners who want the basics done properly | Everything in One-to-One Obedience; Daily training; Practice in busy places; Handover lesson for the whole family
+Guard and Protection | 8500 | 6 weeks, your dog stays with us | For steady adult dogs of suitable breeds | Everything in Full Obedience; Alerting, and stopping on command; Controlled protection work; Handling lessons for you and your family
+Complete Working Dog | 18500 | 12 weeks, your dog stays with us | For dogs with a real job | Everything in Full Obedience; One job: protection, scent work or farm work; Fitness and focus; Handover lessons at your home or workplace`,
   minPrice:3000, // no puppy is listed below this, in rand
   commission:15, // the percentage you keep when you sell another breeder's puppy. 0 means "agreed percentage"
   hideBreeders:0, // 1 hides breeder names from clients
